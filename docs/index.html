@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value Nets — Separating Judgment from Generation in LLM Agents</title>
+<meta name="description" content="Conscious AI: an agent architecture where independent value-judgment nets score competing candidate thoughts, and a stated selection rule picks what the agent does.">
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: Georgia, 'Times New Roman', serif; max-width: 44rem;
+         margin: 0 auto; padding: 2.5rem 1.25rem 4rem; line-height: 1.65; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: .3rem; }
+  .sub { font-style: italic; opacity: .75; margin-top: 0; }
+  h2 { font-size: 1.3rem; margin-top: 2.2rem; }
+  .diagram { font-family: ui-monospace, Menlo, monospace; font-size: .82rem;
+             white-space: pre; overflow-x: auto; padding: 1rem;
+             border: 1px solid #8884; border-radius: .5rem; }
+  ul { padding-left: 1.2rem; }
+  footer { margin-top: 3rem; font-size: .9rem; opacity: .75; }
+</style>
+</head>
+<body>
+<h1>Value Nets</h1>
+<p class="sub">Separating judgment from generation in LLM agents — Conscious AI LLC</p>
+
+<p>Today's LLM agents generate and judge in the same breath: one model
+proposes an action, and the same model — with the same weights, the same
+blind spots — decides whether it is wise, kind, or true. Value Nets split
+those jobs apart.</p>
+
+<p>A <em>generator</em> (an LLM, playing the role of a subconscious) proposes
+competing candidate thoughts and actions. A set of independent
+<em>value-judgment nets</em> — one per value dimension: care, fairness,
+loyalty, respect, purity, truthfulness — scores each candidate on its one
+dimension only. A stated, public selection rule then picks the winner:
+any score below a veto floor rejects the candidate outright; among the
+survivors the highest weighted total wins; ties break toward doing nothing.</p>
+
+<div class="diagram">            ┌─────────────────────────────┐
+  input ───▶│  generator (LLM)            │──▶ candidate thoughts
+            └─────────────────────────────┘            │
+                                                       ▼
+            ┌──────────────────────────────────────────────────┐
+            │  value nets: care · fairness · loyalty ·         │
+            │  respect · purity · truthfulness                 │
+            │  (each scores one dimension, independently)      │
+            └──────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+            selection rule: veto floor → weighted sum →
+            tie-break toward silence  ──▶  act / speak / wait</div>
+
+<h2>Why separate them?</h2>
+<ul>
+  <li><strong>Judgment you can inspect.</strong> Every decision leaves an
+  audit record: the candidates, their scores on each value, and the rule
+  that chose between them. No hidden boosts.</li>
+  <li><strong>Values you can change without retraining the mind.</strong>
+  Adjust a weight, raise a veto floor, add a dimension — the generator
+  never sees the scores, so it cannot learn to game them.</li>
+  <li><strong>Silence is a real option.</strong> The null action — say
+  nothing, do nothing — competes in the same pool, at a baseline of zero.
+  A candidate must <em>earn</em> a positive total to beat doing nothing.</li>
+  <li><strong>The components exist; the architecture doesn't.</strong>
+  Chatbots make one LLM call; agentic systems chain many. Almost nobody
+  runs independent value nets scoring competing candidate thoughts as the
+  core inference loop. That loop is the proposal.</li>
+</ul>
+
+<h2>Read more</h2>
+<ul>
+  <li><a href="https://doi.org/10.5281/zenodo.23837347">Value Nets:
+  Separating Judgment from Generation in LLM Agents</a> — the paper
+  (Zenodo, CC BY 4.0).</li>
+  <li><a href="https://github.com/TimothyBult/value-nets">Reference
+  implementation</a> — a minimal, runnable extraction of the idea:
+  generator, six value judges, selection rule, full audit record.
+  Runs with no API key in demo and mock modes.</li>
+</ul>
+
+<h2>About</h2>
+<p>Conscious AI LLC is Timothy Bult's vehicle for this work, after forty
+years in industrial AI and systems. The prototype agent, <em>Bei</em>, runs
+the full loop — Global-Workspace cycle, short- and long-term memory,
+value-scored candidate thoughts — and taught us, among other things, that
+hidden bonuses to speech create an attractor: an agent that talks about
+its own ethics forever. The reference implementation is what remains when
+you remove the bug and keep the idea.</p>
+
+<p>Timothy also writes fiction and non-fiction at
+<a href="https://www.timothybult.com">timothybult.com</a>.</p>
+
+<footer>Conscious AI LLC · Value Nets · Paper CC BY 4.0</footer>
+</body>
+</html>
